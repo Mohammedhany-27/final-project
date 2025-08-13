@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="addproudct.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<button id="scrollBtn">
+  <i class="fa-solid fa-arrow-down"></i>
+</button>
+<body>
+<header>
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top ">
+    <div class="container-fluid ">
+        <a class="navbar-brand" href="#"><span style="color: orange;  "><i class="fa-solid fa-dumbbell"></i> FIT</span>Pro</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="home.html">Home</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="proudct.html">Product</a>
+            </li>
+           <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="addproduct.html">Add Product</a>
+            </li>
+            <li class="nav-item">
+            <!-- <a class="nav-link active" aria-current="page" href="about.html">About</a> -->
+            </li>
+        </ul>
+        <form class="d-flex">
+          <a href="cart.html"><i style="color: aliceblue;font-size: 30px; margin-right: 10px; margin-top: 5px;color: orange; " 
+            class="fa-solid fa-cart-shopping"></i></a>
+            <button class="btn btn btn-outline-warning" type="submit"><a href="index.html">Log out</a></button>
+        </form>
+        </div>
+    </div>
+    </nav>
+    </header>
+
+    <main>
+        <div class="child">
+             <form id="addForm">
+  <h1>Add Your Product</h1>
+
+  <label for="photo">Choose your photo</label>
+  <input type="file" id="photo" accept="image/*">
+
+  <label for="productName">Name of the product:</label>
+  <input type="text" id="productName">
+
+  <label for="price">Enter the price of the product:</label>
+  <input type="number" id="price" step="0.01">
+
+  <select id="category" class="form-select" aria-label="Default select example">
+    <option selected disabled>select Category</option>
+    <option value="cre">Creatine</option>
+    <option value="pro">Whey Protein</option>
+    <option value="pre">Pre-Work-Out</option>
+    <option value="gym">Gym-supplements</option>
+  </select>
+
+  <button><a href="proudct.html">Submit</a></button>
+</form>
+
+        </div>
+    </main>
+     <!-- footeeeer -->
+    <footer >
+    <section class="footer-container">
+      <div class="footer-box">
+        <h3 class="logo"><span style="color: orange;  "><i class="fa-solid fa-dumbbell"></i> FIT</span>Pro</h3>
+        <p>Creating beautiful, functional websites with modern CSS techniques and animations that delight users and drive results.</p>
+        <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+         <a href="https://x.com/" target="_blank"><i class="fa-brands fa-twitter"></i></a> 
+         <a href="https://www.instagram.com/accounts/login/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+         <a href="https://www.linkedin.com/profile/" target="_blank"> <i class="fa-brands fa-linkedin"></i></a>
+      </div>
+      <div class="footer-box">
+        <h4>Opening Hours</h4>
+        <ul>
+          <li><a href="#">Monday-Saturday</a></li>
+          <p>12.00 - 14.45</p>
+          <li><a href="#">Sunday-Thurasday</a></li>
+          <p>17.30-00.00</p>
+          <li><a href="#">Friday-Saturday</a></li>
+          <p>17.30 - 00.00</p>
+        </ul>
+      </div>
+      <div class="footer-box">
+        <h4>Contact US</h4>
+        <ul>
+          <li><a href="#">Address:</a></li>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+          <li><a href="#">Email:</a></li>
+          <p>info@gmail.com</p>
+          <li><a href="#">Phone:</a></li>
+          <p>01146549646</p>
+        </ul>
+      </div>
+      
+    </section>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Modern CSS Design. All rights reserved.</p>
+  </footer>
+  <script>
+document.getElementById('addForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const nameEl = document.getElementById('productName');
+  const priceEl = document.getElementById('price');
+  const catEl   = document.getElementById('category');
+  const photoEl = document.getElementById('photo');
+
+  const title = (nameEl.value || '').trim();
+  const price = parseFloat(priceEl.value);
+  const category = catEl.value;
+
+  if (!title || isNaN(price) || !category) {
+    alert('please insert a correct data');
+    return;
+  }
+
+  
+  const readFileAsDataURL = (file) => new Promise((resolve) => {
+    if (!file) return resolve(null);
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.readAsDataURL(file);
+  });
+
+  const imgDataUrl = await readFileAsDataURL(photoEl.files[0]);
+
+  const product = {
+    id: Date.now(),
+    title,
+    price,
+    imgSrc: imgDataUrl, 
+    category
+  };
+
+  const products = JSON.parse(localStorage.getItem('products') || '[]');
+  products.push(product);
+  localStorage.setItem('products', JSON.stringify(products));
+
+  alert('the prodect was add sussefully');
+  document.getElementById('addForm').reset();
+});
+</script>
+
+</body>
+</html>

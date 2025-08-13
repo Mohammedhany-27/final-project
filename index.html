@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" 
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+     crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+     <div class="container">
+        <div class="left-part">
+            <div class="logo">💪💪💪</div>
+            <h2>Hey! Welcome</h2>
+            <p>Join us and make your own Healthy Boody</p>
+        </div>
+        
+        <div class="right-part">
+            <div class="create-account-link">
+                <a href="#">Create a new Account</a>
+            </div>
+            
+            <h2 class="login-title">Log in</h2>
+            
+            <form method="GET">
+                <div class="form-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" class="input-field input-with-icon" placeholder="Username" required>
+                </div>
+                
+                <div class="form-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" class="input-field input-with-icon" placeholder="Password" id="password" required>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showPassword">
+                    <label for="showPassword">Show my Password</label>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">Log in</button>
+            </form>
+            
+            <div class="divider">
+                <span>Or with</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="social-btn google-btn" type="button">G+</button>
+                <button class="social-btn facebook-btn" type="button">f</button>
+                <button class="social-btn twitter-btn" type="button">🐦</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    Swal.fire({
+        title: "<strong>Login <u>info</u></strong>",
+        icon: "info",
+        html: `
+            You can use <b>username: mohammed27</b> and <b>password: Mohammed01090461876</b>`,
+        showCloseButton: true,
+        focusConfirm: false,
+        confirmButtonText: `<i class="fa-solid fa-thumbs-up"></i>`,
+    });
+
+    
+    document.getElementById('showPassword').addEventListener('change', function () {
+        const passwordField = document.getElementById('password');
+        passwordField.type = this.checked ? 'text' : 'password';
+    });
+
+    const correctUsername = "mohammed27";
+    const correctPassword = "Mohammed01090461876";
+
+    
+    document.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const usernameInput = document.querySelector('input[placeholder="Username"]').value.trim();
+        const passwordInput = document.getElementById('password').value.trim();
+
+        
+        if (usernameInput === "" || passwordInput === "") {
+            Swal.fire({
+                icon: "warning",
+                title: "Missing Information",
+                text: "Please fill in both Username and Password."
+            });
+            return;
+        }
+
+
+        if (usernameInput === correctUsername && passwordInput === correctPassword) {
+      window.location.href = "home.html";
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Login Failed",
+                text: "Incorrect Username or Password."
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

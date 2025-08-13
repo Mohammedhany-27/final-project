@@ -1,0 +1,603 @@
+#scrollBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  color: white;
+  border: none;
+  outline: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+#scrollBtn:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 12px 35px rgba(255, 107, 53, 0.6);
+  background: linear-gradient(45deg, #ff8c42, #ffa726);
+}
+
+#scrollBtn:active {
+  transform: translateY(-1px) scale(1.05);
+}
+
+/* navbar */
+main {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    min-height: 100vh;
+}
+
+.navbar {
+    border-bottom: 3px solid;
+    border-image: linear-gradient(90deg, #ff6b35, #ffa726) 1;
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.95) !important;
+}
+
+.navbar .navbar-brand {
+    font-weight: 900;
+    margin-left: 2%;
+    font-size: 28px;
+    background: linear-gradient(45deg, #ff6b35, #ffa726);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar .nav-link {
+    color: white !important;
+    position: relative !important;
+    font-size: 18px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ff6b35 !important;
+    transform: translateY(-2px);
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    background: linear-gradient(90deg, #ff6b35, #ffa726);
+    width: 0%;
+    height: 3px;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+}
+
+.navbar .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar .btn {
+    background: linear-gradient(45deg, transparent, transparent);
+    border: 2px solid #ff6b35;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn:hover {
+    background: linear-gradient(45deg, #ff6b35, #ffa726);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+}
+
+.navbar .btn a {
+    text-decoration: none;
+    color: #ff6b35;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar .btn:hover a {
+   color: white !important;
+}
+
+main {
+    margin-top: 70px;
+    padding-bottom: 50px;
+}
+
+
+/* start */
+.start
+{
+  padding: 2% 0;
+}
+.start ul
+{
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  
+}
+.start ul li button
+{
+  white-space: nowrap;
+  padding: 10px 30PX;
+  background-color: transparent;
+   font-weight:500;
+  font-size: 25px;
+  color: rgb(249, 159, 3);
+  list-style: none;
+  margin: 0 3%;
+  transition: 0.3s;
+  border: none;
+
+}
+.start ul li:hover button
+{
+  text-decoration: underline;
+  transform: translatey(-2px);
+  cursor: pointer;
+
+}
+
+/* Enhanced Product Cards */
+h1 {
+  display: flex;
+  font-size: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+h1::before,
+h1::after {
+  content: "";
+  width: 50%;
+  border-bottom: 2px solid orange;
+}
+h1:not(:empty)::before {
+  margin-right: 10px;
+}
+
+h1:not(:empty)::after {
+  margin-left: 10px;
+}
+
+.Creatine , .Whey-Protein , .pre-work-out , .Supplement {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 40px 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+.card {
+    position: relative;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 25px;
+    transition: all 0.4s;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.1),
+        0 1px 3px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b35, #ffa726, #ff6b35);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease-in-out infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 60px rgba(255, 107, 53, 0.2),
+        0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover .card-img-top,
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card img {
+    width: 100% !important;
+    height: auto;
+    object-fit: contain;
+    margin: 10px 0 20px 0 !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f8f9fa, #ffffff);
+    padding: 15px;
+}
+
+.card-body {
+    padding: 0;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 18px !important;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+    margin: 2% 0;
+}
+
+.card:hover .card-title {
+    color: #ff6b35;
+}
+
+.card-text {
+    color: #27ae60 !important;
+    font-size: 28px !important;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(39, 174, 96, 0.2);
+    position: relative;
+    margin: 10% 0;
+}
+
+/*  Buttons */
+.card .btn {
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 8px 10px 0;
+    transition: all 0.3s ;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.card .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+
+
+
+
+.card .btn-primary:hover {
+    transform: translateY(-3px);
+}
+
+
+.card .btn-danger:hover {
+    transform: translateY(-3px);
+}
+
+/* Button Container */
+.card-body .button-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Price Badge */
+.price-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #ff6b35, #ffa726);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+    transform: rotate(15deg);
+    z-index: 10;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .protine {
+        grid-template-columns: 1fr;
+        padding: 20px 15px;
+        gap: 20px;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .card img {
+        height: 200px;
+    }
+    
+    .navbar .navbar-brand {
+        font-size: 24px;
+    }
+    
+    main {
+        margin-top: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-title {
+        font-size: 16px !important;
+        height: auto;
+        margin-bottom: 12px;
+    }
+    
+    .card-text {
+        font-size: 24px !important;
+    }
+    
+    .card .btn {
+        padding: 10px 20px;
+        font-size: 12px;
+        margin: 5px;
+    }
+}
+
+/* Enhanced Footer */
+.footer-container {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    display: flex;
+    padding: 60px 30px 30px 30px;
+    justify-content: space-evenly;
+    border-top: 3px solid;
+    border-image: linear-gradient(90deg, #ff6b35, #ffa726) 1;
+    position: relative;
+}
+
+.footer-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ff6b35, #ffa726, transparent);
+}
+
+.footer-box {
+    width: 20%;
+    transition: transform 0.3s ease;
+}
+
+.footer-box:hover {
+    transform: translateY(-5px);
+}
+
+.footer-box h3 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: rgb(240, 240, 247);
+    background: linear-gradient(45deg, #ff6b35, #ffa726);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-box h3 i {
+    color: #ff6b35;
+    padding-right: 8px;
+    font-size: 35px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.footer-box p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.footer-box i {
+    color: white;
+    font-size: 30px;
+    margin: 15px 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-box i:hover {
+    color: #ff6b35;
+    transform: translateY(-8px) scale(1.2);
+    text-shadow: 0 5px 15px rgba(255, 107, 53, 0.5);
+}
+
+.footer-box h4 {
+    color: white;
+    margin-bottom: 25px;
+    font-size: 25px;
+    position: relative;
+    font-weight: 600;
+}
+
+.footer-box h4::after {
+    content: "";
+    width: 40%;
+    height: 3px;
+    background: linear-gradient(to right, #ff6b35, #ffa726);
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    border-radius: 2px;
+    animation: expandWidth 2s ease-in-out infinite;
+}
+
+@keyframes expandWidth {
+    0%, 100% { width: 40%; }
+    50% { width: 60%; }
+}
+
+.footer-box ul li a {
+    text-decoration: none;
+    color: rgb(200, 200, 200);
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.footer-box ul li a:hover {
+    color: #ff6b35;
+    text-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+    transform: translateX(10px);
+    display: inline-block;
+}
+
+.footer-bottom {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    text-align: center;
+    color: #ccc;
+    font-size: 18px;
+    border-top: 1px solid rgba(255, 107, 53, 0.3);
+    padding: 25px 0;
+    font-weight: 500;
+}
+
+/* Scroll Reveal Animation */
+.card {
+    opacity: 0;
+    animation: scrollReveal 0.8s ease-out forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes scrollReveal {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 992px) {
+  .start ul {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .start ul li button {
+    font-size: 20px;
+    padding: 8px 20px;
+  }
+
+  .Creatine, .Whey-Protein, .pre-work-out, .Supplement {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .footer-container {
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-box {
+    width: 45%;
+  }
+}
+
+
+@media (max-width: 576px) {
+  .navbar .navbar-brand {
+    font-size: 20px;
+    margin-left: 0;
+  }
+
+  .navbar .nav-link {
+    font-size: 16px;
+    padding: 8px 0;
+  }
+
+  h1 {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .card img {
+    padding: 10px;
+    height: auto;
+  }
+
+  .card-title {
+    font-size: 14px !important;
+    height: auto;
+  }
+
+  .card-text {
+    font-size: 20px !important;
+  }
+
+  .footer-box {
+    width: 100%;
+  }
+
+  .footer-box h3 {
+    font-size: 28px;
+  }
+
+  .footer-box h4 {
+    font-size: 20px;
+  }
+
+  .footer-container {
+    padding: 30px 15px;
+  }
+
+  #scrollBtn {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+}
